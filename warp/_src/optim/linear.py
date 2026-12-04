@@ -278,6 +278,9 @@ def preconditioner(A: _Matrix, ptype: str = "diag") -> LinearOperator:
            block is not (undefined, per :func:`wp.tile_cholesky`).
          - ``"fsai"``: Adaptive factorized sparse approximate inverse for an SPD BSR matrix.
            Use :class:`warp.optim.linear.FSAI` directly to configure its sparsity and reuse.
+         - ``"chebyshev"``: Jacobi-preconditioned Chebyshev polynomial for an SPD BSR matrix.
+           Use :class:`warp.optim.linear.Chebyshev` directly to configure its degree and
+           eigenvalue interval.
          - ``"id"``: Identity (null) preconditioner
 
          All ``"block_jacobi*"`` variants require ``A`` to be a square :class:`warp.sparse.BsrMatrix`
@@ -292,15 +295,20 @@ def preconditioner(A: _Matrix, ptype: str = "diag") -> LinearOperator:
             ``ptype`` is requested with a non-\\ :class:`warp.sparse.BsrMatrix` ``A``, one that
             isn't square, or one whose blocks aren't square; or ``ptype="block_jacobi_tile"``
             is requested with an ``A`` whose scalar type isn't ``float32``/``float64``;
-            or ``ptype="fsai"`` is requested with an input that fails
-            :class:`warp.optim.linear.FSAI` validation.
-        TypeError: ``ptype="fsai"`` is requested with an unsupported scalar type.
+            or ``ptype="fsai"`` or ``ptype="chebyshev"`` is requested with an input that fails
+            :class:`warp.optim.linear.FSAI` or :class:`warp.optim.linear.Chebyshev` validation.
+        TypeError: ``ptype="fsai"`` or ``ptype="chebyshev"`` is requested with an unsupported
+            scalar type.
     """
 
     if ptype == "fsai":
         from warp._src.optim.fsai import FSAI  # noqa: PLC0415
 
         return FSAI(A)
+    if ptype == "chebyshev":
+        from warp._src.optim.chebyshev import Chebyshev  # noqa: PLC0415
+
+        return Chebyshev(A)
     if ptype == "id":
         return None
     if ptype in ("diag", "diag_abs"):

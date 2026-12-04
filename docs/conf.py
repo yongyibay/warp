@@ -146,10 +146,10 @@ nitpick_ignore_regex = [
         "py:obj",
         r"warp\.optim\.linear\.MultiRHSOperator\.(batch_count|batch_offsets|device|dtype|matvec|max_batch_length|scalar_type|shape)",
     ),
-    # FSAI inherits these attributes; their documentation is on LinearOperator.
+    # FSAI and Chebyshev inherit these attributes; their documentation is on LinearOperator.
     (
         r"py:obj",
-        r"warp\.optim\.linear\.FSAI\.(batch_count|batch_offsets|device|dtype|matvec|max_batch_length|scalar_type|shape)",
+        r"warp\.optim\.linear\.(FSAI|Chebyshev)\.(batch_count|batch_offsets|device|dtype|matvec|max_batch_length|scalar_type|shape)",
     ),
     # Everything on the deprecated `wp.MarchingCubes` alias is inherited from, and
     # documented on, `warp.geometry.IsoSurfaceMarchingCubes`

@@ -193,6 +193,7 @@ def default_suite(test_loader: unittest.TestLoader = unittest.defaultTestLoader)
     from warp.tests.test_block_dim_dispatch import TestBlockDimDispatch
     from warp.tests.test_bool import TestBool
     from warp.tests.test_builtins_resolution import TestBuiltinsResolution
+    from warp.tests.test_chebyshev import TestChebyshev
     from warp.tests.test_closest_point_edge_edge import TestClosestPointEdgeEdgeMethods
     from warp.tests.test_codegen import TestCodeGen
     from warp.tests.test_codegen_continue import TestCodeGenContinue
@@ -365,6 +366,7 @@ def default_suite(test_loader: unittest.TestLoader = unittest.defaultTestLoader)
         TestBvh,
         TestCaptureMode,
         TestCaptureRelease,
+        TestChebyshev,
         TestClangCUDA,
         TestClosestPointEdgeEdgeMethods,
         TestClusterDim,

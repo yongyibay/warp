@@ -16,6 +16,7 @@ API
    BiCGSTAB
    CG
    CR
+   Chebyshev
    FSAI
    GMRES
    KrylovSolve
